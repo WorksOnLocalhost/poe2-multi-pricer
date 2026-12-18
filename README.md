@@ -1,5 +1,8 @@
 # PoE 2 Multi-Pricer
 
+> [!WARNING]
+> **AI-Generated Project Notice:** This entire project — including all source code, tests, scripts, workflow files, and documentation — was written by AI. Review the code and use it at your own discretion.
+
 A fully external Windows desktop overlay (C# / .NET 8 / WPF) that batch-prices visible rewards in **Path of Exile 2** for:
 
 1. **Ritual Favours** grid (local template matching with multi-cell footprint grouping)

@@ -86,6 +86,8 @@ jobs:
           name: PoE 2 Multi-Pricer ${{ steps.meta.outputs.tag }}
           generate_release_notes: true
           body: |
+            > **AI-Generated Project Notice:** This entire project — including all source code, tests, scripts, workflow files, and documentation — was written by AI. Review the code and use it at your own discretion.
+
             Portable external overlay for Path of Exile 2 (**Ritual Favours** & **Expedition Runeshape Combinations**).
 
             ### Requirements
