@@ -1,0 +1,106 @@
+name: Release Windows Exe
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag name to publish (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python catalog bootstrap tests
+        run: python -m unittest discover -s tools -p "test_*.py" -v
+
+      - name: Run .NET unit tests
+        run: dotnet test tests/Poe2MultiPricer.Tests/Poe2MultiPricer.Tests.csproj -c Release
+
+      - name: Resolve release tag
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+          echo "dir=release/Poe2MultiPricer-$tag-win-x64" >> $env:GITHUB_OUTPUT
+          echo "zip=release/Poe2MultiPricer-$tag-win-x64.zip" >> $env:GITHUB_OUTPUT
+
+      - name: Publish single-file portable Windows exe
+        shell: pwsh
+        run: |
+          $dir = "${{ steps.meta.outputs.dir }}"
+          dotnet publish src/Poe2MultiPricer.App/Poe2MultiPricer.App.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained false `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -o $dir
+
+          New-Item -ItemType Directory -Force -Path "$dir/tools" | Out-Null
+          Copy-Item "tools/fetch_catalog.py" "$dir/tools/" -Force
+          Copy-Item "README.md", "LICENSE" $dir -Force
+          Copy-Item "fixtures" "$dir/fixtures" -Recurse -Force
+
+          # Safety check: never bundle downloaded GGG catalog artwork
+          if (Test-Path "$dir/data") { throw "Refusing to bundle data/ directory in release!" }
+
+          Compress-Archive -Path "$dir/*" -DestinationPath "${{ steps.meta.outputs.zip }}" -Force
+          $hash = (Get-FileHash "${{ steps.meta.outputs.zip }}" -Algorithm SHA256).Hash
+          $exeHash = (Get-FileHash "$dir/Poe2MultiPricer.exe" -Algorithm SHA256).Hash
+          echo "zip_sha256=$hash" >> $env:GITHUB_OUTPUT
+          echo "exe_sha256=$exeHash" >> $env:GITHUB_OUTPUT
+        id: pkg
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: PoE 2 Multi-Pricer ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
+          body: |
+            Portable external overlay for Path of Exile 2 (**Ritual Favours** & **Expedition Runeshape Combinations**).
+
+            ### Requirements
+            - Windows 10/11 (x64)
+            - [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) (`win-x64`)
+            - Python 3 (for the one-time local catalog bootstrap)
+
+            ### First-time setup
+            1. Extract `Poe2MultiPricer-${{ steps.meta.outputs.tag }}-win-x64.zip`.
+            2. Run once manually to fetch your local item catalog & icons (no GGG artwork is bundled in this release):
+               ```powershell
+               python tools/fetch_catalog.py --output data/catalog
+               ```
+            3. Launch `Poe2MultiPricer.exe`, verify **Catalog directory** points to your `data/catalog`, click **Reload Catalog** and **Refresh Prices**, calibrate both panels, and press `Ctrl+F8` (default) to scan.
+
+            ### Checksums (SHA-256)
+            - `Poe2MultiPricer-${{ steps.meta.outputs.tag }}-win-x64.zip`: `${{ steps.pkg.outputs.zip_sha256 }}`
+            - `Poe2MultiPricer.exe`: `${{ steps.pkg.outputs.exe_sha256 }}`
+
+            *Unofficial tool. Not affiliated with or approved by Grinding Gear Games.*
+          files: |
+            ${{ steps.meta.outputs.zip }}
+            ${{ steps.meta.outputs.dir }}/Poe2MultiPricer.exe
