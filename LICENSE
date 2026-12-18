@@ -22,8 +22,18 @@ SOFTWARE.
 
 ---
 
-Third-Party Assets Notice:
+Third-Party Assets & Data Notice:
 This license applies ONLY to the source code in this repository.
-Any Path of Exile 2 item artwork or metadata fetched separately by running
-`tools/fetch_catalog.py` belongs to Grinding Gear Games and is NOT included
-in this repository or its release archives.
+
+- Grinding Gear Games (GGG): Any Path of Exile 2 item artwork or metadata
+  fetched separately via `tools/fetch_catalog.py` (including icons hosted on
+  `web.poecdn.com`) belongs to Grinding Gear Games and is NOT included in this
+  repository or its release archives. This project is unofficial and is not
+  affiliated with, endorsed, or approved by Grinding Gear Games.
+- poe.ninja: Market price snapshots (fetched read-only at runtime) and unique
+  item metadata lookups (fetched manually via `tools/fetch_catalog.py`) come
+  from `poe.ninja` (`https://poe.ninja`). Economy data remains subject to
+  `poe.ninja`'s own terms and availability and is NOT redistributed in this
+  repository or its release archives (except clearly labeled synthetic test
+  fixtures under `fixtures/`). This project is not affiliated with or endorsed
+  by `poe.ninja`.
