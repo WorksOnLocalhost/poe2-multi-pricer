@@ -1,0 +1,155 @@
+<Window x:Class="Poe2MultiPricer.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PoE 2 Multi-Pricer (External Overlay)"
+        Width="520"
+        SizeToContent="Height"
+        ResizeMode="CanMinimize"
+        Background="#181A20"
+        Foreground="#E8E9EC"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#D8DBE2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#252832" />
+            <Setter Property="Foreground" Value="#F2F3F5" />
+            <Setter Property="BorderBrush" Value="#3A3F4E" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Margin" Value="0,2" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2D3240" />
+            <Setter Property="Foreground" Value="#F0C656" />
+            <Setter Property="BorderBrush" Value="#4B5266" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="Margin" Value="4,2,0,2" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="16">
+        <TextBlock Text="PoE 2 Multi-Pricer" FontSize="19" FontWeight="SemiBold" Foreground="#F0C656" />
+        <TextBlock Text="External single-shot overlay for Ritual Favours &amp; Expedition Runeshape Combinations. Rescan after scrolling, rerolling, or moving the panel."
+                   TextWrapping="Wrap" Foreground="#9EA4B0" FontSize="11.5" Margin="0,2,0,12" />
+
+        <!-- Economy & Display -->
+        <GroupBox Header="Economy &amp; Display" Foreground="#F0C656" BorderBrush="#343846" Margin="0,0,0,10" Padding="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="155" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="League:" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="LeagueBox" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Price display unit:" />
+                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="UnitCombo">
+                    <ComboBoxItem Content="Auto" />
+                    <ComboBoxItem Content="Divine" />
+                    <ComboBoxItem Content="Chaos" />
+                    <ComboBoxItem Content="Exalted" />
+                </ComboBox>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Auto-hide timeout (sec):" />
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="AutoHideBox" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Price refresh (min):" />
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="RefreshMinutesBox" />
+
+                <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" x:Name="RowTotalsCheck"
+                          Content="Show Expedition row totals (Σ) when quantity is read confidently"
+                          Foreground="#D8DBE2" Margin="0,6,0,2" />
+            </Grid>
+        </GroupBox>
+
+        <!-- Hotkeys -->
+        <GroupBox Header="Global Hotkeys (RegisterHotKey)" Foreground="#F0C656" BorderBrush="#343846" Margin="0,0,0,10" Padding="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="155" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Scan hotkey:" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="ScanHotkeyBox" ToolTip="e.g. Ctrl+F8, Alt+Q, F8" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Dismiss hotkey:" />
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="DismissHotkeyBox" ToolTip="e.g. Ctrl+F9, Escape" />
+            </Grid>
+        </GroupBox>
+
+        <!-- Capture Regions -->
+        <GroupBox Header="Panel Capture Regions (Physical Pixels)" Foreground="#F0C656" BorderBrush="#343846" Margin="0,0,0,10" Padding="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="155" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Ritual Favours:" />
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="RitualRegionText" Foreground="#B7BCC7" FontSize="11.5" />
+                <Button Grid.Row="0" Grid.Column="2" Content="Pick Region" Click="PickRitualRegion_Click" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Expedition Runeshape:" />
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ExpeditionRegionText" Foreground="#B7BCC7" FontSize="11.5" />
+                <Button Grid.Row="1" Grid.Column="2" Content="Pick Region" Click="PickExpeditionRegion_Click" />
+            </Grid>
+        </GroupBox>
+
+        <!-- Catalog & Pricing Controls -->
+        <GroupBox Header="Local Catalog &amp; Pricing" Foreground="#F0C656" BorderBrush="#343846" Margin="0,0,0,10" Padding="8">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="155" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Catalog directory:" />
+                    <TextBox Grid.Column="1" x:Name="CatalogDirBox" />
+                </Grid>
+                <CheckBox x:Name="LivePricingCheck" Content="Enable read-only poe.ninja live pricing snapshots"
+                          Foreground="#D8DBE2" Margin="0,6,0,4" />
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Button Content="Reload Catalog" Click="ReloadCatalog_Click" Margin="0,2,4,2" />
+                    <Button Content="Refresh Prices" Click="RefreshPrices_Click" />
+                    <Button Content="Save &amp; Apply Hotkeys" Click="SaveAndApply_Click" />
+                    <Button Content="Hide Overlay" Click="HideOverlay_Click" />
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Status -->
+        <Border Background="#111318" BorderBrush="#2D3240" BorderThickness="1" CornerRadius="4" Padding="8">
+            <StackPanel>
+                <TextBlock x:Name="CatalogStatusText" Text="Catalog: not loaded" FontSize="11.5" Foreground="#B7BCC7" TextWrapping="Wrap" />
+                <TextBlock x:Name="PriceStatusText" Text="Pricing: not loaded" FontSize="11.5" Foreground="#B7BCC7" TextWrapping="Wrap" Margin="0,2,0,0" />
+                <TextBlock x:Name="LastScanStatusText" Text="Ready." FontSize="11.5" Foreground="#F0C656" TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

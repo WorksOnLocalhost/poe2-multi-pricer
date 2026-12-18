@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E7372893-25BB-451C-B37F-DA05976EFE70}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Poe2MultiPricer.Core", "src\Poe2MultiPricer.Core\Poe2MultiPricer.Core.csproj", "{FB68C0C1-1969-4CA6-8363-B2C9C93AB736}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Poe2MultiPricer.App", "src\Poe2MultiPricer.App\Poe2MultiPricer.App.csproj", "{2B59D6F5-628D-4B7E-8669-0BD441DEE749}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{867180A4-2090-4621-AF7A-C1BCC1267601}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Poe2MultiPricer.Tests", "tests\Poe2MultiPricer.Tests\Poe2MultiPricer.Tests.csproj", "{CF2783DE-E90E-4E13-8ECF-11566DAE229C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FB68C0C1-1969-4CA6-8363-B2C9C93AB736}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB68C0C1-1969-4CA6-8363-B2C9C93AB736}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB68C0C1-1969-4CA6-8363-B2C9C93AB736}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB68C0C1-1969-4CA6-8363-B2C9C93AB736}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B59D6F5-628D-4B7E-8669-0BD441DEE749}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B59D6F5-628D-4B7E-8669-0BD441DEE749}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B59D6F5-628D-4B7E-8669-0BD441DEE749}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B59D6F5-628D-4B7E-8669-0BD441DEE749}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF2783DE-E90E-4E13-8ECF-11566DAE229C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF2783DE-E90E-4E13-8ECF-11566DAE229C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF2783DE-E90E-4E13-8ECF-11566DAE229C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF2783DE-E90E-4E13-8ECF-11566DAE229C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{FB68C0C1-1969-4CA6-8363-B2C9C93AB736} = {E7372893-25BB-451C-B37F-DA05976EFE70}
+		{2B59D6F5-628D-4B7E-8669-0BD441DEE749} = {E7372893-25BB-451C-B37F-DA05976EFE70}
+		{CF2783DE-E90E-4E13-8ECF-11566DAE229C} = {867180A4-2090-4621-AF7A-C1BCC1267601}
+	EndGlobalSection
+EndGlobal

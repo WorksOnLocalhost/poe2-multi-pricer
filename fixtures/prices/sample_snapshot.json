@@ -1,0 +1,58 @@
+{
+  "league": "Fixture League",
+  "fetchedAtUtc": "2026-12-18T19:00:00Z",
+  "primaryUnit": "divine",
+  "ratesFromPrimary": {
+    "divine": 1.0,
+    "chaos": 18.86,
+    "exalted": 272.7
+  },
+  "sourceNote": "Synthetic offline test fixture modeled after verified poe.ninja PoE 2 exchange/current/overview schema.",
+  "entries": [
+    {
+      "id": "divine",
+      "name": "Divine Orb",
+      "category": "Currency",
+      "detailsId": "divine-orb",
+      "primaryValue": 1.0,
+      "primaryUnit": "divine",
+      "isVariantSpecific": false
+    },
+    {
+      "id": "chaos",
+      "name": "Chaos Orb",
+      "category": "Currency",
+      "detailsId": "chaos-orb",
+      "primaryValue": 0.053,
+      "primaryUnit": "divine",
+      "isVariantSpecific": false
+    },
+    {
+      "id": "omen-of-chance",
+      "name": "Omen of Chance",
+      "category": "Ritual",
+      "detailsId": "omen-of-chance",
+      "primaryValue": 7.04,
+      "primaryUnit": "divine",
+      "isVariantSpecific": false
+    },
+    {
+      "id": "omen-of-abyssal-echoes",
+      "name": "Omen of Abyssal Echoes",
+      "category": "Ritual",
+      "detailsId": "omen-of-abyssal-echoes",
+      "primaryValue": 2.48,
+      "primaryUnit": "divine",
+      "isVariantSpecific": false
+    },
+    {
+      "id": "blazing-flux",
+      "name": "Blazing Flux",
+      "category": "Expedition",
+      "detailsId": "blazing-flux",
+      "primaryValue": 0.088,
+      "primaryUnit": "divine",
+      "isVariantSpecific": false
+    }
+  ]
+}

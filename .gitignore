@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+release/
+publish/
+
+# Local IDE / OS files
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated official/GGG catalog & artwork — do NOT commit or redistribute!
+data/catalog/
+data/
+
+# Local user settings & offline preview outputs
+settings.json
+preview_*.png
+*.log
